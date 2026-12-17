@@ -4,6 +4,21 @@ import euFundingLogo from "@/assets/eu-funding-logo.png";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
+const progressReports = [
+  {
+    period: "01.04.2026. – 30.06.2026.",
+    text: "Noslēgts rūpnieciskā pētījuma posms (TRL 4): EMS pamatmoduļi apvienoti vienotā laboratorijas prototipā, izstrādāts API telemetrijas saņemšanai no objektiem un nodrošināta datu apmaiņa ar Nord Pool un AST testa vidēm. Pētījuma rezultāti prezentēti IEEE konferencē EEM Trondheimā (Norvēģija) un iekļauti IEEE Xplore un Scopus datubāzēs. Galvenais secinājums – prognozēšanas modeļi jāvērtē pēc ekonomiskā ieguvuma, ne tikai statistiskās precizitātes.",
+  },
+  {
+    period: "01.07.2026. – 30.09.2026.",
+    text: "Eksperimentālās izstrādes posmā EMS integrēts ar BESS modeli, izstrādāts virtuālās elektrostacijas dispečēšanas serviss un SCADA savienojums ar AST. Risinājums validēts ar reālas elektrostacijas datiem un Nord Pool cenām, izpildīti Nord Pool atbilstības testi, un kopš 1. oktobra EMS algoritms vada reālas ģenerācijas iekārtas tirdzniecību. Otrā zinātniskā publikācija par energosistēmas nebalansa prognozēšanu pieņemta RTU konferencē RTUCON 2026.",
+  },
+  {
+    period: "01.10.2026. – 31.12.2026.",
+    text: "Noslēguma posmā EMS+BESS prototips testēts reālajā ražošanas vidē pie sadarbības partnera: veikti uzlādes un izlādes cikli reālos darba apstākļos, uzraudzīta sistēmas darbība, apmācīts personāls un veikti galīgie pielāgojumi. Projekta rezultātā izstrādāta reālos apstākļos validēta enerģijas vadības sistēma (TRL 7), kas ļauj koģenerācijas stacijām elastīgāk reaģēt uz tirgus cenām un paaugstināt ekonomisko atdevi. Risinājumu plānots komercializēt Latvijā un citās Baltijas un Ziemeļvalstīs.",
+  },
+];
+
 const Research = () => {
   return (
     <div className="min-h-screen bg-background">
@@ -53,7 +68,7 @@ const Research = () => {
             </div>
 
             <p className="text-muted-foreground leading-relaxed text-sm">
-              Pētniecības projekts tiek īstenots SIA "Meža nozares kompetences cents" īstenotā ANM
+              Pētniecības projekts tiek īstenots SIA "Meža nozares kompetences centrs" īstenotā ANM
               plāna investīcijas pasākuma 1.2.1.2.i.2. pasākuma "Inovatīvu produktu un tehnoloģiju
               izstrāde" projekta "Meža nozares kompetences centrs - energoefektivitāte" ietvaros.
             </p>
@@ -141,6 +156,32 @@ const Research = () => {
               />
             </div>
           </div>
+
+          {progressReports.map(({ period, text }) => (
+            <div
+              key={period}
+              className="bg-card border border-border rounded-xl p-8 space-y-6 mt-8"
+            >
+              <h2 className="font-display text-xl md:text-2xl font-semibold text-foreground leading-snug">
+                Projekta progress
+              </h2>
+
+              <div className="bg-muted rounded-lg p-4 inline-block">
+                <p className="text-sm text-muted-foreground mb-1">Atskaites periods</p>
+                <p className="font-medium text-foreground">{period}</p>
+              </div>
+
+              <p className="text-muted-foreground leading-relaxed">{text}</p>
+
+              <div className="pt-4 border-t border-border">
+                <img
+                  src={euFundingLogo}
+                  alt="Funded by the European Union – NextGenerationEU · National Development Plan 2027"
+                  className="max-h-24 object-contain"
+                />
+              </div>
+            </div>
+          ))}
         </div>
       </main>
       <Footer />
